@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XOXO Series</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- INTRO SCREEN -->
+  <div id="introScreen" class="screen active">
+    <div class="card">
+      <h1 class="title">XOXO <span class="sub">Series</span></h1>
+
+      <div class="option-row">
+        <label>Theme</label>
+        <select id="themeSelect" class="dropdown">
+          <option value="modern" selected>Modern Glass</option>
+          <option value="fire">Fire</option>
+          <option value="toxic">Toxic</option>
+          <option value="spacewave">SpaceWave</option>
+          <option value="neon">Neon</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <label>Mode</label>
+        <select id="modeSelect" class="dropdown">
+          <option value="ai" selected>Play vs AI</option>
+          <option value="2p">2 Player</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <label>Difficulty</label>
+        <select id="difficultySelect" class="dropdown">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <div class="option-row">
+        <label>Match length</label>
+        <select id="bestOfSelect" class="dropdown">
+          <option value="1">Best of 1</option>
+          <option value="3" selected>Best of 3</option>
+          <option value="5">Best of 5</option>
+        </select>
+      </div>
+
+      <hr class="sep">
+
+      <div class="option-row">
+        <label>X color (choose custom or random)</label>
+        <select id="xColorMode" class="dropdown small">
+          <option value="theme">Theme (default)</option>
+          <option value="random">Random</option>
+          <option value="custom">Custom</option>
+        </select>
+        <input id="xColorPicker" type="color" value="#1e88e5" class="color-input" style="display:none;">
+      </div>
+
+      <div class="option-row">
+        <label>O color (choose custom or random)</label>
+        <select id="oColorMode" class="dropdown small">
+          <option value="theme">Theme (default)</option>
+          <option value="random">Random</option>
+          <option value="custom">Custom</option>
+        </select>
+        <input id="oColorPicker" type="color" value="#e53935" class="color-input" style="display:none;">
+      </div>
+
+      <p id="colorNotice" class="notice" style="display:none;"></p>
+
+      <button id="startBtn" class="btn start-btn">Start Game</button>
+      <p class="hint">Note: Choose "Theme" or "Random" to let the theme decide X/O colors.</p>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" class="screen">
+    <div class="game-wrapper">
+      <div class="sidebar">
+        <h3 id="seriesInfo">Series: X 0 - 0 O (Best of 3)</h3>
+        <h2 id="turnInfo">Player X's Turn</h2>
+        <div class="controls">
+          <button class="btn control" id="nextRoundBtn">Next Round</button>
+          <button class="btn control" id="homeBtn">Home</button>
+        </div>
+      </div>
+
+      <div class="board-area">
+        <div id="board" class="board">
+          <div class="cell" data-i="0"></div>
+          <div class="cell" data-i="1"></div>
+          <div class="cell" data-i="2"></div>
+          <div class="cell" data-i="3"></div>
+          <div class="cell" data-i="4"></div>
+          <div class="cell" data-i="5"></div>
+          <div class="cell" data-i="6"></div>
+          <div class="cell" data-i="7"></div>
+          <div class="cell" data-i="8"></div>
+        </div>
+
+        <div id="roundNotice" class="round-notice" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COIN FLIP MODAL -->
+  <div id="coinModal" class="modal">
+    <div class="modal-content">
+      <h2>Coin Flip</h2>
+      <p>Choose Heads or Tails to decide who starts the series.</p>
+      <div class="coin-row">
+        <button class="btn coin-choose" id="headsBtn">Heads</button>
+
+        <div class="coin-visual" id="coinVisual" aria-hidden="true">
+          <div class="coin" id="coin"></div>
+        </div>
+
+        <button class="btn coin-choose" id="tailsBtn">Tails</button>
+      </div>
+
+      <p id="coinStatus" class="coin-status"></p>
+    </div>
+  </div>
+
+  <!-- MATCH WINNER MODAL -->
+  <div id="matchModal" class="modal">
+    <div class="modal-content">
+      <h2 id="matchWinnerText">Match Winner</h2>
+      <div style="margin-top:16px;">
+        <button class="btn" id="restartSeriesBtn">Restart Series</button>
+        <button class="btn" id="homeSeriesBtn">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

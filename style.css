@@ -1,0 +1,438 @@
+/* ===========================
+   Theme-driven XOXO (rounded style B)
+   =========================== */
+
+/* -- global basics -- */
+:root {
+  --bg: linear-gradient(180deg, #f0f2f5, #e8eef8);
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-text: #122;
+  --accent: #3b82f6;
+  --glow: rgba(59, 130, 246, 0.22);
+  --cell-bg: rgba(255, 255, 255, 0.9);
+  --cell-text: #122;
+  --dropdown-bg: #fff;
+  --dropdown-color: #122;
+}
+
+/* Theme classes set these variables */
+body.theme-modern {
+  --bg: linear-gradient(180deg, #f0f2f5, #e8eef8);
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-text: #122;
+  --accent: #3b82f6;
+  --glow: rgba(59, 130, 246, 0.22);
+  --cell-bg: rgba(255, 255, 255, 0.95);
+  --cell-text: #122;
+  --dropdown-bg: #fff;
+  --dropdown-color: #122;
+}
+
+body.theme-fire {
+  --bg: linear-gradient(180deg, #2b0a00, #3a0f00);
+  --card-bg: rgba(255, 80, 0, 0.08);
+  --card-text: #ffece0;
+  --accent: #ff6b3d;
+  --glow: rgba(255, 107, 61, 0.28);
+  --cell-bg: rgba(255, 70, 10, 0.12);
+  --cell-text: #ffe6d9;
+  --dropdown-bg: #2b0a00;
+  --dropdown-color: #ffd9c4;
+}
+
+body.theme-toxic {
+  --bg: linear-gradient(180deg, #021203, #05230a);
+  --card-bg: rgba(16, 48, 12, 0.6);
+  --card-text: #e9ffe7;
+  --accent: #4aff8b;
+  --glow: rgba(74, 255, 139, 0.22);
+  --cell-bg: rgba(10, 40, 10, 0.6);
+  --cell-text: #dfffe6;
+  --dropdown-bg: #001703;
+  --dropdown-color: #bfffd0;
+}
+
+body.theme-spacewave {
+  --bg: linear-gradient(180deg, #020018, #081232);
+  --card-bg: rgba(12, 8, 30, 0.6);
+  --card-text: #e9ecff;
+  --accent: #9b6bff;
+  --glow: rgba(155, 107, 255, 0.26);
+  --cell-bg: rgba(60, 40, 100, 0.2);
+  --cell-text: #e9ecff;
+  --dropdown-bg: #04031a;
+  --dropdown-color: #e9ecff;
+}
+
+body.theme-neon {
+  --bg: linear-gradient(180deg, #02040a, #071020);
+  --card-bg: rgba(10, 18, 28, 0.6);
+  --card-text: #e6f7ff;
+  --accent: #6be0ff;
+  --glow: rgba(107, 224, 255, 0.22);
+  --cell-bg: rgba(0, 0, 0, 0.35);
+  --cell-text: #e6f7ff;
+  --dropdown-bg: #041018;
+  --dropdown-color: #e6f7ff;
+}
+
+/* apply background default (intro uses background image; for simplicity we allow body gradient) */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--card-text);
+  transition: background .45s ease, color .25s ease;
+  min-height: 100vh;
+}
+
+/* screens */
+.screen {
+  display: none;
+  width: 100%;
+  height: 100vh;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 36px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* card */
+.card {
+  width: 360px;
+  margin: 0 auto;
+  padding: 26px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: var(--card-text);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  margin: 0;
+  color: var(--accent);
+}
+
+.sub {
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+/* layout */
+.option-row {
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sep {
+  border: none;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.06);
+  margin: 14px 0;
+  width: 60%;
+}
+
+/* dropdowns */
+.dropdown {
+  width: 240px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--dropdown-bg);
+  color: var(--dropdown-color);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  outline: none;
+  font-weight: 600;
+  box-shadow: inset 0 -6px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* small dropdown */
+.dropdown.small {
+  width: 180px;
+}
+
+/* color picker */
+.color-input {
+  width: 80px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 6px;
+}
+
+/* notice */
+.notice {
+  color: #ffd36b;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* buttons */
+.btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), #c86bff);
+  color: #041018;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+  transition: transform .12s ease, box-shadow .12s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+/* hint text uses theme text color so it's visible always */
+.hint {
+  font-size: 12px;
+  color: var(--card-text);
+  margin-top: 10px;
+}
+
+/* game layout */
+.game-wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sidebar {
+  width: 280px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--card-text);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.sidebar h3 {
+  margin: 0 0 8px 0;
+}
+
+.sidebar h2 {
+  margin: 0 0 12px 0;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* board area */
+.board-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cell {
+  width: 120px;
+  height: 120px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .18s;
+  background: var(--cell-bg);
+  color: var(--cell-text);
+  box-shadow: inset 0 -6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.cell:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.06);
+}
+
+/* winning glow uses --glow variable */
+.win-glow {
+  box-shadow: 0 0 18px 6px var(--glow), 0 0 40px 10px rgba(0, 0, 0, 0.06);
+  animation: glowPulse 1.1s ease-in-out;
+  transform: scale(1.03);
+}
+
+@keyframes glowPulse {
+  from {
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  to {
+    transform: translateY(0) scale(1.06);
+  }
+}
+
+/* round notice */
+.round-notice {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--card-text);
+}
+
+/* modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal .modal-content {
+  width: 420px;
+  max-width: 92%;
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--card-text);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+
+
+/* confetti pieces */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0.95;
+  z-index: 2500;
+  will-change: transform, opacity;
+  animation: confetti-fall 1200ms linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* responsive */
+@media (max-width:880px) {
+  .board {
+    grid-template-columns: repeat(3, 84px);
+    grid-gap: 10px;
+    padding: 12px;
+  }
+
+  .cell {
+    width: 84px;
+    height: 84px;
+    font-size: 34px;
+    border-radius: 12px;
+  }
+
+  .card {
+    width: 92%;
+    padding: 20px;
+  }
+
+  .sidebar {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* === 3D COIN === */
+#coin {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  /* user requested 1.5s result delay -> match animation time */
+  transition: transform 1.5s cubic-bezier(.17, .67, .32, 1.34);
+}
+
+/* coin faces */
+#coin::before,
+#coin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  backface-visibility: hidden;
+  color: #000;
+}
+
+/* HEADS */
+#coin::before {
+  content: "HEADS";
+  background: radial-gradient(circle, gold, orange);
+}
+
+/* TAILS */
+#coin::after {
+  content: "TAILS";
+  background: radial-gradient(circle, silver, #bbb);
+  transform: rotateY(180deg);
+}
+
+/* animation end states */
+.flip-heads {
+  transform: rotateY(1080deg);
+}
+
+.flip-tails {
+  transform: rotateY(1260deg);
+}
+
+/* ===============================
+   Coin Flip Modal Styling
+   =============================== */
+
+.coin-modal {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.coin-box {
+  background: var(--card-bg);
+  color: var(--card-text);
+  border-radius: 18px;
+  padding: 30px 40px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
